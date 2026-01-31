@@ -1,0 +1,72 @@
+openapi: 3.0.3
+info:
+  title: Gomoku Local API (Design Contract)
+  version: "1.0.0"
+  description: Minimal contract describing local actions for Gomoku desktop app (internal/exposed for test harnessing).
+servers:
+  - url: http://localhost
+paths:
+  /start:
+    post:
+      summary: Start a new game
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                firstPlayer:
+                  type: string
+                  enum: [HUMAN, COMPUTER]
+                difficulty:
+                  type: string
+                  enum: [Easy, Hard]
+      responses:
+        '200':
+          description: Game started
+
+  /move:
+    post:
+      summary: Make a move
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                row:
+                  type: integer
+                col:
+                  type: integer
+      responses:
+        '200':
+          description: Move accepted
+
+  /undo:
+    post:
+      summary: Undo last move
+      responses:
+        '200':
+          description: Move undone
+
+  /state:
+    get:
+      summary: Get current game state
+      responses:
+        '200':
+          description: Current game state
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  board:
+                    type: array
+                    items:
+                      type: array
+                      items:
+                        type: string
+                  current_player:
+                    type: string
+                  status:
+                    type: string

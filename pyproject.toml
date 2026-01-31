@@ -1,0 +1,7 @@
+[tool.pytest]
+minversion = "7.0"
+addopts = ["-q"]
+testpaths = ["src/tests"]
+
+[tool.black]
+line-length = 88
